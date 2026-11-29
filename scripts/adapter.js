@@ -19,6 +19,7 @@ import { detectModuleFolder,
          escapeHtml }                     from './core/utils.js';
 import { sanitizeItemDataDnd5e,
          tryFixItemValidationErrorDnd5e } from './sanitizer.js';
+import { automateDocumentData }   from './core/automation/effects-foundry.js';
 
 const MODULE_FOLDER  = detectModuleFolder('Dnd5eStoreGenerator');
 const STORE_ENDPOINT = `${N8N_BASE}/webhook/dnd5e-store-builder`;
@@ -164,6 +165,7 @@ export class Dnd5eStoreAdapter extends SystemAdapter {
     for (const rawItem of inventory) {
       if (!rawItem || typeof rawItem !== 'object') continue;
       sanitizeItemDataDnd5e(rawItem, null, null);
+      await automateDocumentData(rawItem, { kind: 'item' });
       if (folder) rawItem.folder = folder.id;
 
       let item = null, attempts = 0;
