@@ -14,6 +14,9 @@ import { Dnd5eStoreAdapter }    from './adapter.js';
 import { StoreSheet, getStore, migrateLegacyStore, openStoreSheet } from './store-sheet.js';
 import { registerStoreSockets } from './transactions.js';
 import { StoresTab, registerStoresTab, registerStoresTabHooks, ensureStoresTab } from './stores-tab.js';
+import { registerNativeAuras } from './core/native-auras.js';
+
+registerNativeAuras();
 
 const adapter   = new Dnd5eStoreAdapter();
 const MODULE_ID = adapter.module.id;
